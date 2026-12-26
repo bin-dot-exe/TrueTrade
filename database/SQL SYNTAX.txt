@@ -1,0 +1,12 @@
+SQL SYNTAX
+
+fill tables with standard data
+
+INSERT INTO roles(roleName, description) 
+VALUES ('customer','Standard User'),('administrator','Full platform admin'),('moderator','Product and content moderation');
+
+INSERT INTO permissions(permissionName, description) 
+VALUES ('manageUser','CRUD users'),('manageProducts','Moderate listings'),('manageOrders','View and manage orders'), ('manageRoles','Assign roles and permissions'),('viewReports','Access platform reports'),('manageCategories','Manage product categories'); 
+
+
+ 

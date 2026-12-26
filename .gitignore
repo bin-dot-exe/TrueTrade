@@ -1,0 +1,14 @@
+
+# Database credentials
+/config/database.php
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Notepad++ temporary files
+*.bak
