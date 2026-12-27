@@ -63,7 +63,7 @@
 	</div>
 	
 	<div class="form-group">
-	<lafbel for="phone">Phone number</label>
+	<label for="phone">Phone number</label>
 	<input type="tel" id="phone" name="phone" required>
 	</div>
 	

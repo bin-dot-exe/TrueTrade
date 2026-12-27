@@ -16,7 +16,7 @@ body {
     color: #172b3a;
 }
 
-.register-container {
+.register-container,.login-container {
     width: 100%;
     max-width: 460px;
     background: #ffffff;
@@ -150,7 +150,7 @@ input:focus {
 
 /* RESPONSIVE DESIGN */
 @media (max-width: 420px) {
-    .register-container {
+    .register-container, .login-container {
         padding: 25px 20px;
     }
 
