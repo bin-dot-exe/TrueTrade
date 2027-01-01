@@ -37,7 +37,7 @@
 	<?php if (isset($_GET["status"]) 
 		&& $_GET["status"] === "success"): ?>
 	
-		<p class="successMessage"> 
+		<p style="color:green;" > 
 			Your account has been created successfully!
 		</p>
 	<?php endif; ?>

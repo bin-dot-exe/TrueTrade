@@ -61,6 +61,10 @@ $passwordHash = password_hash(
 //STORE IN DB using exception handling
 
 try {
+	
+	//assign all registered user as a customer
+	$pdo->beginTransaction();
+	
 	$checkUser = $pdo->prepare("SELECT userID FROM users WHERE email =? OR phone =?");
 	
 	$checkUser->execute([$email,$phone]);
@@ -72,12 +76,37 @@ try {
 	//insert to sql using pdo
 	$insertUser = $pdo->prepare("INSERT INTO users(firstName, lastName, email, phone, password) 
 	VALUES (?,?,?,?,?)");
+	
 	//provide values securely
 	$insertUser->execute([$firstName,$lastName,$email,$phone,$passwordHash]);
 	
+	//Retrieve new userID
+	$userID = $pdo->lastInsertId();
+	
+	//retrieve customer role ID
+	$getRole = $pdo->prepare(
+	"SELECT roleID FROM roles WHERE roleName = ?"
+	);
+	
+	
+	$getRole->execute(["customer"]);
+	$role = $getRole->fetch();
+	
+	if (!$role){
+		throw new Exception("Customer role does not exist.");
+	}
+	
+	//assign customer role
+	$assignRole = $pdo->prepare("INSERT INTO userroles(userID,roleID) VALUES (?,?)");
+	
+	$assignRole->execute([$userID,$role["roleID"]]);
+	
+	//commit sql
+	$pdo->commit();
+	
+	
 	
 	//clear csrf token
-	
 	unset($_SESSION["csrfToken"]);
 	
 	//redirect after success storage
@@ -85,10 +114,13 @@ try {
 	exit;
 	
 } 
-catch (PDOException $e) {
-	//error_log($e->getMessage());
-	//exit("Registration failed. Please try again");
-	 echo "Database error: " . $e->getMessage();
+catch (Throwable $e) {
+	
+	if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+	error_log($e->getMessage());
+	exit("Registration failed. Please try again");
 }
 
 
